@@ -1,0 +1,42 @@
+Faturamento = 
+SUMX (
+    fato_vendas,
+    fato_vendas[quantidade] * fato_vendas[valor_unit] - fato_vendas[desconto]
+)
+
+Faturamento 1S 2026 = 
+CALCULATE (
+    [Faturamento],
+    dim_tempo[ano] = 2026,
+    dim_tempo[mes] <= 6
+)
+
+Faturamento Bruto = 
+SUMX ( fato_vendas, fato_vendas[quantidade] * fato_vendas[valor_unit] )
+
+Faturamento Válido = 
+CALCULATE (
+    SUM ( fato_vendas[valor_liquido] ),
+    NOT ( fato_vendas[status] IN { "Cancelado", "Devolvido" } )
+)
+
+Itens por Cupom = 
+DIVIDE ( [Qtd Itens], [Qtd Cupons] )
+
+Qtd Cupons = 
+DISTINCTCOUNT ( fato_vendas[id_cupom] )
+
+Qtd Itens = 
+SUM ( fato_vendas[quantidade] )
+
+Qtd Itens 1S 2026 = 
+CALCULATE (
+    [Qtd Itens],
+    dim_tempo[ano] = 2026,
+    dim_tempo[mes] <= 6
+)
+
+Ticket Médio = 
+DIVIDE ( [Faturamento], [Qtd Cupons] )
+
+Vendas Líquidas = [Faturamento] - [Valor Devolvido]
