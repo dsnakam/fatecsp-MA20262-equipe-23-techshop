@@ -1,0 +1,16 @@
+Conf Dif Faturamento = 
+ROUND ( SUM ( fato_vendas[valor_liquido] ) - [Faturamento], 2 )
+
+Conf Linhas fato_metas = COUNTROWS ( fato_metas )
+
+Conf Linhas fato_vendas = COUNTROWS ( fato_vendas )
+
+Conf Vendas sem Data = 
+COUNTROWS ( FILTER ( fato_vendas, ISBLANK ( RELATED ( dim_tempo[data] ) ) ) ) + 0
+
+Conf Vendas sem Lojista = 
+COUNTROWS ( FILTER ( fato_vendas, ISBLANK ( RELATED ( dim_lojista[cod_lojista] ) ) ) ) + 0
+
+Conf Vendas sem Produto = 
+COUNTROWS ( FILTER ( fato_vendas, ISBLANK ( RELATED ( dim_produto[cod_produto] ) ) ) ) + 0
+

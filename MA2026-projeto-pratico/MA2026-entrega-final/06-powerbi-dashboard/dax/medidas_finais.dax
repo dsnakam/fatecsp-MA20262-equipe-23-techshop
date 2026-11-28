@@ -1,3 +1,10 @@
+% Participação no Lojista = 
+DIVIDE (
+    [Faturamento],
+    CALCULATE ( [Faturamento], ALLSELECTED ( fato_vendas[canal] ) ),
+    0
+)
+
 Faturamento = 
 SUMX (
     fato_vendas,
@@ -40,3 +47,59 @@ Ticket Médio =
 DIVIDE ( [Faturamento], [Qtd Cupons] )
 
 Vendas Líquidas = [Faturamento] - [Valor Devolvido]
+
+Custo Total = 
+SUMX ( fato_vendas, fato_vendas[quantidade] * RELATED ( dim_produto[custo] ) )
+
+Lucro Bruto = 
+[Faturamento] - [Custo Total]
+
+Margem Bruta % = 
+DIVIDE ( [Lucro Bruto], [Faturamento] )
+
+Cor % Devolução = 
+VAR dev = [Porcentagem Devolução c/ Zeros]
+VAR lim = [Limite Devolução]
+RETURN
+SWITCH (
+    TRUE (),
+    ISBLANK ( lim ), "#BDBDBD",       // Cinza: sem limite cadastrado
+    dev > lim, "#B20000",             // Vermelho: ultrapassou o limite (C4!)
+    dev >= lim * 0.8, "#F9A825",      // Amarelo: alerta (acima de 80% do limite)
+    "#2E7D32"                         // Verde: dentro do limite seguro
+)
+
+Limite Devolução = 
+AVERAGE ( fato_metas[limite_devolucao] )
+
+Porcentagem Devolução = 
+DIVIDE ( [Valor Devolvido], [Faturamento Válido] )
+
+Porcentagem Devolução c/ Zeros = 
+IF ( 
+    NOT ISBLANK ( [Limite Devolução] ), 
+    DIVIDE ( [Valor Devolvido] + 0, [Faturamento], 0 ) 
+)
+
+Status Limite Devolução = 
+IF (
+    NOT ISBLANK ( [Limite Devolução] ),
+    IF ( [Porcentagem Devolução c/ Zeros] > [Limite Devolução], "Acima do Limite", "Dentro do Limite" )
+)
+
+Valor Devolvido = 
+CALCULATE (
+    SUM ( fato_vendas[valor_liquido] ),
+    fato_vendas[status] = "Devolvido"
+)
+
+Período Selecionado = 
+VAR Ini = CALCULATE ( MIN ( fato_vendas[data] ) )
+VAR Fim = CALCULATE ( MAX ( fato_vendas[data] ) )
+RETURN
+IF (
+    ISBLANK ( Ini ),
+    "Sem vendas no período",
+    "Vendas de " & FORMAT ( Ini, "dd/MM/yyyy" ) & " a " & FORMAT ( Fim, "dd/MM/yyyy" )
+)
+

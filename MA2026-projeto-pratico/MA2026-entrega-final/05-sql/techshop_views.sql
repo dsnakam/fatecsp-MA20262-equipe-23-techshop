@@ -79,6 +79,7 @@ SELECT
 
     c.pagamento,
     c.canal,
+    c.status,
 
     CASE
         WHEN c.hora_pedidos < '12:00:00' THEN 'Manhã'
