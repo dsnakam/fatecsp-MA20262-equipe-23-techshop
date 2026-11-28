@@ -1,0 +1,25 @@
+Cod_Produto;Produto;Categoria;Preco_Referencia;Custo_Referencia
+SKU001;Fone Bluetooth Pulse;Áudio;129,9;72,5
+SKU002;Headset Gamer Orion;Áudio;289,9;165
+SKU003;Caixa de Som Compacta;Áudio;219;115
+SKU004;Microfone USB Vox;Áudio;189;98
+SKU005;SSD SATA 480 GB;Armazenamento;259,9;176
+SKU006;SSD NVMe 1 TB;Armazenamento;469;345
+SKU007;Pen Drive 128 GB;Armazenamento;79,9;38
+SKU008;HD Externo 1 TB;Armazenamento;419,9;296
+SKU009;Teclado Mecânico Axis;Periféricos;239,9;137
+SKU010;Mouse Sem Fio Link;Periféricos;89,9;40
+SKU011;Webcam Full HD View;Periféricos;199,9;116
+SKU012;Mousepad Desk XL;Periféricos;59,9;22
+SKU013;Roteador Wi-Fi 6 Nova;Redes;329;214
+SKU014;Adaptador Wi-Fi USB;Redes;99,9;48
+SKU015;Switch Gigabit 8 Portas;Redes;189,9;115
+SKU016;Cabo de Rede 10 m;Redes;34,9;12
+SKU017;Smartwatch Fit Pro;Dispositivos;399,9;255
+SKU018;Tablet 10 Polegadas;Dispositivos;1199;860
+SKU019;Suporte Notebook Alumínio;Acessórios;139,9;67
+SKU020;Hub USB-C 6 em 1;Acessórios;199,9;98
+SKU021;Carregador USB-C 65 W;Acessórios;159,9;74
+SKU022;Cabo HDMI 2 m;Acessórios;49,9;18
+SKU023;Monitor IPS 24 Polegadas;Dispositivos;899,9;635
+SKU024;Controle Bluetooth Game;Periféricos;199,9;107
