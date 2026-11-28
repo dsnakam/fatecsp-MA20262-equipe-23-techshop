@@ -144,7 +144,6 @@ ORDER BY m.cod_lojista, m.ano_mes;
 
 
 -- C5) Principal canal de faturamento de cada lojista
-EXPLAIN QUERY PLAN
 WITH faturamento_canal AS (
     SELECT
         c.cod_lojista,
