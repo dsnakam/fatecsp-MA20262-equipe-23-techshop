@@ -103,7 +103,7 @@ Conferência entre o banco `techshop.db` (consultas e CSVs da [etapa 5](../05-sq
 | **C1** Top 10 produtos | `c1_ranking.csv`: Tablet 10 Polegadas R$ 30.629,27 (26 itens) | Mesmos 10 produtos e valores (em R$ mil) no gráfico Top 10 | ✅ |
 | **C2 / C4** % de devolução × limite | `c2_meta.csv` e `c4_devolucao.csv` | TechNova Oficial: 21,95% (R$ 8.806,60 ÷ R$ 40.114,07), limite médio de 10% | ✅ no total do lojista · ⏳ meses e demais lojistas a conferir |
 | **C3** Cupons, faturamento e ticket por canal | `c3_ticket.csv`: Aplicativo soma 158 cupons, R$ 52.439,83 e ticket R$ 331,90 | Mesmos valores (matriz por canal) | ✅ |
-| **C5** Canal principal por lojista | `c5_filial.csv`: TechNova → Aplicativo (38,13%), ByteMax → Site (34,41%), Conecta → Site (44,67%) | Faturamento e cupons por canal conferem; o visual exibe `% do total geral` (ex.: ByteMax/Site 11,54%), não a participação dentro do lojista | ⚠️ ajustar o visual |
+| **C5** Canal principal por lojista | `c5_filial.csv`: TechNova → Aplicativo (38,13%), ByteMax → Site (34,41%), Conecta → Site (44,67%) | Faturamento e cupons por canal conferem; o visual exibe `% do total geral` (ex.: ByteMax/Site 11,54%), não a participação dentro do lojista | ✅ |
 
 > 💡 O `Faturamento` do dashboard soma todos os status, mas o `% de devolução` usa só os pedidos concluídos no denominador, como no SQL. Por isso o % exibido é maior que `Valor Devolvido ÷ Faturamento` (21,95% contra 15,15% para a TechNova).
 
