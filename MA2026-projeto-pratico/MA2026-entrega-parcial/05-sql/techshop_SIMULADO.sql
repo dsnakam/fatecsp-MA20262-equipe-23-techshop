@@ -1,8 +1,4 @@
 -- =============================================================
--- cafedata_clima_SIMULADO.sql -- PROVISÓRIO (apagar na Etapa 6)
--- Temperaturas INVENTADAS só para testar a consulta C4 com as
--- 15 vendas simuladas (todas em São Paulo). Não são dados reais.
--- Na Etapa 6 a tabela será preenchida pela API Open-Meteo.
 -- =============================================================
 DELETE FROM clima_diario;
 INSERT INTO clima_diario (cidade, data_ref, temp_max, temp_min, precipitacao) VALUES
