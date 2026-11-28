@@ -1,11 +1,11 @@
 cod_produto;produto;categoria;qtd_itens;faturamento
-SKU018;Tablet 10 Polegadas;Dispositivos;15;17843.0
-SKU023;Monitor IPS 24 Polegadas;Dispositivos;19;16726.0
-SKU006;SSD NVMe 1 TB;Armazenamento;30;13541.0
-SKU008;HD Externo 1 TB;Armazenamento;22;9335.0
-SKU017;Smartwatch Fit Pro;Dispositivos;18;6935.0
-SKU005;SSD SATA 480 GB;Armazenamento;24;6229.0
-SKU013;Roteador Wi-Fi 6 Nova;Redes;18;5858.0
-SKU011;Webcam Full HD View;Periféricos;26;5273.0
-SKU004;Microfone USB Vox;Áudio;21;4049.0
-SKU020;Hub USB-C 6 em 1;Acessórios;19;3608.0
+SKU018;Tablet 10 Polegadas;Dispositivos;26;30629.27
+SKU023;Monitor IPS 24 Polegadas;Dispositivos;24;21326.78
+SKU006;SSD NVMe 1 TB;Armazenamento;33;14878.94
+SKU008;HD Externo 1 TB;Armazenamento;32;13416.21
+SKU017;Smartwatch Fit Pro;Dispositivos;29;11351.88
+SKU013;Roteador Wi-Fi 6 Nova;Redes;28;9060.5
+SKU005;SSD SATA 480 GB;Armazenamento;29;7444.36
+SKU004;Microfone USB Vox;Áudio;35;6622.34
+SKU011;Webcam Full HD View;Periféricos;32;6449.04
+SKU002;Headset Gamer Orion;Áudio;18;5085.89
